@@ -1,0 +1,54 @@
+{
+  "sections": [
+    {
+      "name": "Commissions",
+      "slug": "commissions",
+      "intro": "Large-scale commissioned murals, 2012 to present.",
+      "items": [
+        { "title": "\"When the Creek Flows, the Land Will Flourish\" — BART & City of San Leandro", "medium": "Spraypaint & latex", "size": "50 x 15 ft", "year": "2022", "image": "" },
+        { "title": "\"Serenity\" — City of Redwood City", "medium": "Spraypaint on stucco", "size": "60 x 20 ft", "year": "2021", "image": "" },
+        { "title": "\"My Sacred Mauna\" — Hannah Park, W. Oakland", "medium": "Spraypaint & latex", "size": "20 x 50 ft", "year": "2020", "image": "" },
+        { "title": "\"Aurelian Season\" — Mariposa Shopping Center, Santa Clara", "medium": "Acrylic on wood panel", "size": "30 x 7 ft", "year": "2019", "image": "" },
+        { "title": "\"Know Your Ancestors\" — Oakland Mural Festival", "medium": "Latex & spraypaint", "size": "25 x 35 ft", "year": "2018", "image": "" }
+      ]
+    },
+    {
+      "name": "Mele Murals",
+      "slug": "mele-murals",
+      "intro": "Youth arts program in Hawai‘i — students lead, we paint together.",
+      "items": [
+        { "title": "UH Hilo for HPM Building Supply", "medium": "Community mural", "size": "100 x 25 ft", "year": "2016", "image": "" },
+        { "title": "Blanche Pope Elementary — Waimanalo, Oahu", "medium": "Community mural", "size": "60 x 15 ft", "year": "2016", "image": "" },
+        { "title": "Aloha ‘Aina — Kanuikapono Charter School, Anahola, Kauai", "medium": "Community mural", "size": "60 x 8 ft", "year": "2015", "image": "" }
+      ]
+    },
+    {
+      "name": "Design Tech High School",
+      "slug": "design-tech-high-school",
+      "intro": "Murals and student work from d.tech in Redwood City, where I teach visual arts & design thinking.",
+      "items": [
+        { "title": "History of Design Tech High School (mural series)", "medium": "Latex-acrylic", "size": "", "year": "2018", "image": "" }
+      ]
+    },
+    {
+      "name": "Na 'Aumakua",
+      "slug": "na-aumakua",
+      "intro": "Solo show at Cukui, San Jose — ancestral guardians of Hawai‘i.",
+      "items": [
+        { "title": "'I'iwi (honeycreeper)", "medium": "Acrylic on wood panel", "size": "18 x 12 in", "year": "2018", "image": "https://img-cache.oppcdn.com/fixed/10444/assets/bHQ6M_T3mggKKjwW.jpg" },
+        { "title": "Honu (sea turtle)", "medium": "Acrylic on wood panel", "size": "12 x 18 in", "year": "2018", "image": "" },
+        { "title": "He'e (octopus)", "medium": "Acrylic on wood panel", "size": "12 x 18 in", "year": "2018", "image": "" },
+        { "title": "Mano (shark)", "medium": "Acrylic & mixed media on wood panel", "size": "18 x 12 in", "year": "2018", "image": "" }
+      ]
+    },
+    {
+      "name": "Letters",
+      "slug": "letters",
+      "intro": "Lettering pieces, 1986 to present.",
+      "items": [
+        { "title": "BAM Barcelona", "medium": "Spraypaint", "size": "10 x 15 ft", "year": "2012", "image": "" },
+        { "title": "Octo-Bam Part 1", "medium": "Spraypaint", "size": "15 x 50 ft", "year": "2012", "image": "" }
+      ]
+    }
+  ]
+}

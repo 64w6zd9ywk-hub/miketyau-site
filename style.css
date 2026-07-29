@@ -1,0 +1,128 @@
+/* MIKE "BAM" TYAU — mural-artist personal brand site
+   Design language: all-caps display type, video/image-first, one idea per screen */
+:root {
+  --bg: #0a0a0a;
+  --fg: #f5f2ec;
+  --accent: #e8542f;      /* aerosol orange-red */
+  --accent2: #f2b134;     /* hibiscus gold */
+  --muted: #8a8578;
+  --max: 1200px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.2rem 2rem;
+  mix-blend-mode: difference;
+}
+nav .logo { font-weight: 800; letter-spacing: .12em; font-size: 1rem; }
+nav .links a {
+  margin-left: 1.6rem; font-size: .8rem; letter-spacing: .18em; font-weight: 600;
+}
+nav .links a:hover { color: var(--accent2); }
+
+/* HERO */
+.hero {
+  min-height: 100svh;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 0 2rem 4rem;
+  background:
+    linear-gradient(180deg, rgba(10,10,10,.25) 0%, rgba(10,10,10,.85) 78%, var(--bg) 100%),
+    var(--hero-img, linear-gradient(135deg, #1c1a17 0%, #3d2b1f 40%, #7a3018 75%, #b8541f 100%));
+  background-size: cover; background-position: center;
+}
+.hero h1 {
+  font-size: clamp(2.4rem, 8vw, 6.5rem);
+  line-height: .95; font-weight: 900; letter-spacing: .01em;
+  text-transform: uppercase; max-width: 14ch;
+}
+.hero .sub { margin-top: 1.2rem; color: var(--accent2); letter-spacing: .25em; font-size: .85rem; text-transform: uppercase; }
+
+/* THESIS BAND */
+.thesis { padding: 7rem 2rem; text-align: center; }
+.thesis h2 {
+  font-size: clamp(1.6rem, 4.5vw, 3.2rem);
+  text-transform: uppercase; font-weight: 800; letter-spacing: .02em;
+}
+.thesis p { margin-top: 1rem; color: var(--muted); font-size: 1.05rem; }
+
+/* SHOWCASE CARDS (portfolio sections on home) */
+.showcase { display: flex; flex-direction: column; }
+.show-card {
+  position: relative; min-height: 72svh;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 3rem 2rem;
+  background-size: cover; background-position: center;
+}
+.show-card::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(10,10,10,0) 35%, rgba(10,10,10,.88) 100%);
+}
+.show-card > * { position: relative; z-index: 2; }
+.show-card h3 {
+  font-size: clamp(1.8rem, 5vw, 3.4rem);
+  text-transform: uppercase; font-weight: 900;
+}
+.show-card p { margin-top: .5rem; max-width: 46ch; color: #d9d4c8; }
+.show-card .cta {
+  margin-top: 1.2rem; display: inline-block; font-size: .8rem; letter-spacing: .22em;
+  color: var(--accent2); text-transform: uppercase; font-weight: 700;
+}
+.show-card:hover .cta { color: var(--accent); }
+
+/* PAGE SHELLS */
+.page { max-width: var(--max); margin: 0 auto; padding: 9rem 2rem 4rem; }
+.page h1 { font-size: clamp(2rem, 6vw, 4rem); text-transform: uppercase; font-weight: 900; margin-bottom: 2.5rem; }
+.page h2 { text-transform: uppercase; letter-spacing: .06em; margin: 3rem 0 1rem; color: var(--accent2); font-size: 1.1rem; }
+.page p { line-height: 1.7; margin-bottom: 1rem; max-width: 70ch; }
+
+/* PORTFOLIO GRID */
+.section-block { margin-bottom: 4rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.2rem; margin-top: 1.2rem; }
+.tile { background: #141310; border: 1px solid #24221d; }
+.tile .ph {
+  aspect-ratio: 4/3; background: linear-gradient(135deg, #241f19, #3a2b1c);
+  display: flex; align-items: center; justify-content: center;
+  color: #5c564a; font-size: .75rem; letter-spacing: .15em; text-transform: uppercase;
+}
+.tile img { aspect-ratio: 4/3; object-fit: cover; width: 100%; }
+.tile .meta { padding: .9rem 1rem 1.1rem; }
+.tile .meta strong { display: block; font-size: .95rem; line-height: 1.35; }
+.tile .meta span { display: block; color: var(--muted); font-size: .8rem; margin-top: .35rem; }
+
+/* CONTACT */
+.contact-form { max-width: 560px; }
+.contact-form label { display: block; font-size: .75rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin: 1.2rem 0 .4rem; }
+.contact-form input, .contact-form textarea {
+  width: 100%; padding: .8rem; background: #141310; border: 1px solid #2c2922;
+  color: var(--fg); font-size: 1rem; font-family: inherit;
+}
+.contact-form button {
+  margin-top: 1.5rem; padding: .9rem 2.4rem; background: var(--accent);
+  color: #fff; border: 0; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; cursor: pointer;
+}
+.contact-form button:hover { background: var(--accent2); color: #111; }
+
+/* FOOTER */
+footer {
+  padding: 4rem 2rem; border-top: 1px solid #221f1a;
+  display: flex; flex-wrap: wrap; gap: 2rem; justify-content: space-between; align-items: center;
+}
+footer .foot-links a { margin-right: 1.6rem; font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; }
+footer .foot-links a:hover { color: var(--accent2); }
+footer .copy { color: var(--muted); font-size: .75rem; letter-spacing: .1em; }
+
+@media (max-width: 640px) {
+  nav .links a { margin-left: 1rem; font-size: .7rem; letter-spacing: .1em; }
+}

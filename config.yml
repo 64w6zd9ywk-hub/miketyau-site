@@ -1,0 +1,33 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  - name: "portfolio"
+    label: "Portfolio"
+    files:
+      - name: "portfolio"
+        label: "Portfolio Sections & Artwork"
+        file: "data/portfolio.json"
+        fields:
+          - label: "Sections"
+            name: "sections"
+            widget: "list"
+            summary: "{{fields.name}}"
+            fields:
+              - { label: "Section Name", name: "name", widget: "string" }
+              - { label: "Slug (URL anchor, lowercase-with-dashes)", name: "slug", widget: "string" }
+              - { label: "Section Intro", name: "intro", widget: "text", required: false }
+              - label: "Artwork"
+                name: "items"
+                widget: "list"
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Medium", name: "medium", widget: "string", required: false }
+                  - { label: "Size", name: "size", widget: "string", required: false }
+                  - { label: "Year", name: "year", widget: "string", required: false }
+                  - { label: "Photo", name: "image", widget: "image", required: false, allow_multiple: false }

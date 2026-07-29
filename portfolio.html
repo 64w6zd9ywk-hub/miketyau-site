@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio — MIKE "BAM" TYAU</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="index.html">MIKE "BAM" TYAU</a>
+  <div class="links">
+    <a href="bio.html">BIO</a>
+    <a href="portfolio.html">PORTFOLIO</a>
+    <a href="contact.html">CONTACT</a>
+  </div>
+</nav>
+
+<main class="page">
+  <h1>Portfolio</h1>
+  <div id="portfolio-root"><p style="color:#8a8578">Loading…</p></div>
+</main>
+
+<footer>
+  <div class="foot-links">
+    <a href="bio.html">BIO</a>
+    <a href="portfolio.html">PORTFOLIO</a>
+    <a href="contact.html">CONTACT</a>
+    <a href="https://www.linkedin.com/in/miketyau" target="_blank" rel="noopener">LINKEDIN</a>
+    <a href="https://www.instagram.com/miketyau" target="_blank" rel="noopener">INSTAGRAM</a>
+  </div>
+  <div class="copy">&copy; 2026 MIKE "BAM" TYAU</div>
+</footer>
+
+<script>
+/* Renders data/portfolio.json — the file the Decap CMS admin panel edits.
+   Fallback inline data lets Mike preview locally by double-clicking this file. */
+const FALLBACK = {"sections":[{"name":"Commissions","slug":"commissions","intro":"Large-scale commissioned murals, 2012 to present. (Local preview — full data loads on the live site.)","items":[{"title":"\"Serenity\" — City of Redwood City","medium":"Spraypaint on stucco","size":"60 x 20 ft","year":"2021","image":""},{"title":"\"My Sacred Mauna\" — Hannah Park, W. Oakland","medium":"Spraypaint & latex","size":"20 x 50 ft","year":"2020","image":""}]},{"name":"Na 'Aumakua","slug":"na-aumakua","intro":"Solo show at Cukui, San Jose — ancestral guardians of Hawai‘i.","items":[{"title":"'I'iwi (honeycreeper)","medium":"Acrylic on wood panel","size":"18 x 12 in","year":"2018","image":"https://img-cache.oppcdn.com/fixed/10444/assets/bHQ6M_T3mggKKjwW.jpg"}]}]};
+
+function render(data) {
+  const root = document.getElementById('portfolio-root');
+  root.innerHTML = '';
+  data.sections.forEach(sec => {
+    const block = document.createElement('section');
+    block.className = 'section-block';
+    block.id = sec.slug;
+    block.innerHTML = `<h2>${sec.name}</h2><p>${sec.intro || ''}</p>`;
+    const grid = document.createElement('div');
+    grid.className = 'grid';
+    sec.items.forEach(it => {
+      const tile = document.createElement('article');
+      tile.className = 'tile';
+      const img = it.image
+        ? `<img src="${it.image}" alt="${it.title.replace(/"/g,'&quot;')}" loading="lazy">`
+        : `<div class="ph">Photo coming soon</div>`;
+      const details = [it.medium, it.size, it.year].filter(Boolean).join(' · ');
+      tile.innerHTML = `${img}<div class="meta"><strong>${it.title}</strong><span>${details}</span></div>`;
+      grid.appendChild(tile);
+    });
+    block.appendChild(grid);
+    root.appendChild(block);
+  });
+}
+
+fetch('data/portfolio.json')
+  .then(r => { if (!r.ok) throw new Error(); return r.json(); })
+  .then(render)
+  .catch(() => render(FALLBACK));
+</script>
+
+</body>
+</html>
